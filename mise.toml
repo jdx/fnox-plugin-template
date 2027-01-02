@@ -1,3 +1,5 @@
+min_version = "2026.12.23"
+
 [tools]
 python = "3"
 stylua = "latest"
@@ -13,3 +15,9 @@ run = "stylua ."
 [tasks.lint]
 description = "Check Lua formatting"
 run = "stylua --check ."
+
+[upgrade_prs]
+extends = "git::https://github.com/jdx/workflows.git//upgrade-prs.toml"
+schedule = "friday"
+# Without required checks, automatic merging could skip CI.
+automerge = false
